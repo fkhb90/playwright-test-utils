@@ -1,0 +1,56 @@
+{
+  "name": "playwright-test-utils",
+  "version": "0.1.0",
+  "description": "Reusable Playwright test utilities: declarative network mocking, smart retry, accessibility assertions, and stable screenshot naming.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "example": "playwright test examples",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "e2e",
+    "qa",
+    "test-utils",
+    "fixtures",
+    "network-mock",
+    "accessibility",
+    "axe",
+    "retry"
+  ],
+  "license": "MIT",
+  "author": "fkhb90",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fkhb90/playwright-test-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fkhb90/playwright-test-utils/issues"
+  },
+  "homepage": "https://github.com/fkhb90/playwright-test-utils#readme",
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.9.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0",
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}
