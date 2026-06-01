@@ -31,16 +31,26 @@ const GLOB_SPECIALS = /[.+?()[\]{}\\$^=!|/-]/g;
  */
 export function globToRegExp(glob: string): RegExp {
     let out = '';
+    let literalStart = 0;
+
     for (let i = 0; i < glob.length; i++) {
         const char = glob[i];
-        if (char === '*') {
-            // Collapse `**` into `*`; both mean "any sequence" for URL matching.
-            if (glob[i + 1] === '*') i++;
-            out += '.*';
-        } else {
-            out += char.replace(GLOB_SPECIALS, '\\$&');
+        if (char !== '*') continue;
+
+        if (literalStart < i) {
+            out += glob.slice(literalStart, i).replace(GLOB_SPECIALS, '\\$&');
         }
+
+        // Collapse `**` into `*`; both mean "any sequence" for URL matching.
+        if (glob[i + 1] === '*') i++;
+        out += '.*';
+        literalStart = i + 1;
     }
+
+    if (literalStart < glob.length) {
+        out += glob.slice(literalStart).replace(GLOB_SPECIALS, '\\$&');
+    }
+
     return new RegExp('^' + out + '$');
 }
 
